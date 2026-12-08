@@ -2,6 +2,7 @@
 # pip install fastapi uvicorn
 # Then run: uvicorn main:app --reload
 # Then open: http://127.0.0.1:8000/docs
+# Ignore this line
 
 from fastapi import FastAPI
 
