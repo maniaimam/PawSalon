@@ -11,7 +11,7 @@ export const ALL_ROLES = Object.values(ROLES);
 // Which roles can open each area. Used by both the router and the nav.
 export const ACCESS = Object.freeze({
   dashboard: ALL_ROLES,
-  book: [ROLES.GUEST],
+  guest: [ROLES.GUEST],
   frontDesk: [ROLES.RECEPTIONIST, ROLES.MANAGER],
   schedule: [ROLES.RECEPTIONIST, ROLES.STAFF, ROLES.MANAGER],
   manage: [ROLES.MANAGER],

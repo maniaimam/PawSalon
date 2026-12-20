@@ -3,10 +3,14 @@ import { useAuth } from '../auth/AuthProvider';
 import { ACCESS } from '../auth/roles';
 import { MOCK_AUTH } from '../auth/mockAuth';
 
+// Header links. Add an entry when you add a top-level page; `roles` decides who sees it.
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', roles: ACCESS.dashboard },
-  { to: '/book', label: 'Book', roles: ACCESS.book },
-  { to: '/front-desk', label: 'Front desk', roles: ACCESS.frontDesk },
+  { to: '/book', label: 'Book', roles: ACCESS.guest },
+  { to: '/pets', label: 'My pets', roles: ACCESS.guest },
+  { to: '/appointments', label: 'My appointments', roles: ACCESS.guest },
+  { to: '/front-desk', label: 'Front desk', roles: ACCESS.frontDesk, end: true },
+  { to: '/front-desk/customers', label: 'Customers', roles: ACCESS.frontDesk },
   { to: '/schedule', label: 'Schedule', roles: ACCESS.schedule },
   { to: '/manage', label: 'Manage', roles: ACCESS.manage },
 ];
@@ -30,6 +34,7 @@ export default function AppLayout() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.end}
                 className={({ isActive }) => (isActive ? 'font-semibold underline' : '')}
               >
                 {item.label}
