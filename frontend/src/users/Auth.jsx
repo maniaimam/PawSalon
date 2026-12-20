@@ -38,25 +38,6 @@ export function Auth() {
   if (loading) return <div className="p-8">Loading...</div>;
   if (user) return <Navigate to="/dashboard" replace />;
 
-  if (MOCK_AUTH) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="flex flex-col gap-4 w-80">
-          <h1 className="text-2xl font-bold">Sign in (mock)</h1>
-          {ALL_ROLES.map((role) => (
-            <button
-              key={role}
-              onClick={() => signInAsMock(role)}
-              className="bg-black text-white p-2 rounded capitalize"
-            >
-              {role}
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -193,6 +174,24 @@ export function Auth() {
               {isSignUp ? 'Create account' : 'Log in'}
             </button>
           </form>
+
+          {MOCK_AUTH && (
+            <div className="border-t border-[#C3D0CC] pt-5 flex flex-col gap-3">
+              <p className="text-sm font-semibold text-[#5B6C68]">Dev mock login: sign in as</p>
+              <div className="grid grid-cols-2 gap-2">
+                {ALL_ROLES.map((role) => (
+                  <button
+                    key={role}
+                    type="button"
+                    onClick={() => signInAsMock(role)}
+                    className="min-h-[40px] border border-[#2B7A73] text-[#2B7A73] hover:bg-[#EDF2F0] font-semibold rounded-lg capitalize"
+                  >
+                    {role}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </div>
