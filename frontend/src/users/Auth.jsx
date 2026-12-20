@@ -1,6 +1,9 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { authClient } from '../lib/neon';
+import { useAuth } from '../auth/AuthProvider';
+import { MOCK_AUTH } from '../auth/mockAuth';
+import { ALL_ROLES } from '../auth/roles';
 
 export function Auth() {
   const [email, setEmail] = useState('');
@@ -8,12 +11,29 @@ export function Auth() {
   const [isSignUp, setIsSignUp] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { user, loading, refresh, signInAsMock } = useAuth();
 
-  useEffect(() => {
-    authClient.getSession().then(({ data }) => {
-      if (data?.session) navigate('/dashboard');
-    });
-  }, [navigate]);
+  if (loading) return <div className="p-8">Loading...</div>;
+  if (user) return <Navigate to="/dashboard" replace />;
+
+  if (MOCK_AUTH) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="flex flex-col gap-4 w-80">
+          <h1 className="text-2xl font-bold">Sign in (mock)</h1>
+          {ALL_ROLES.map((role) => (
+            <button
+              key={role}
+              onClick={() => signInAsMock(role)}
+              className="bg-black text-white p-2 rounded capitalize"
+            >
+              {role}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,6 +52,7 @@ export function Auth() {
       return;
     }
 
+    await refresh();
     navigate('/dashboard');
   };
 
