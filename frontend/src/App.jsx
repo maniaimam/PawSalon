@@ -6,7 +6,7 @@ import AppLayout from './layout/AppLayout';
 import Forbidden from './pages/Forbidden';
 import Placeholder from './pages/Placeholder';
 import { RequireAuth, RequireRole } from './auth/guards';
-import { ROLES, STAFF_ROLES } from './auth/roles';
+import { ACCESS } from './auth/roles';
 
 export default function App(){
     return(
@@ -18,15 +18,19 @@ export default function App(){
                     <Route path="/account/:pathname" element={<Account />} />
                     <Route path="/forbidden" element={<Forbidden />} />
 
-                    <Route element={<RequireRole roles={[ROLES.GUEST]} />}>
+                    <Route element={<RequireRole roles={ACCESS.book} />}>
                         <Route path="/book" element={<Placeholder title="Book an appointment" />} />
                     </Route>
 
-                    <Route element={<RequireRole roles={STAFF_ROLES} />}>
+                    <Route element={<RequireRole roles={ACCESS.frontDesk} />}>
+                        <Route path="/front-desk" element={<Placeholder title="Front desk" />} />
+                    </Route>
+
+                    <Route element={<RequireRole roles={ACCESS.schedule} />}>
                         <Route path="/schedule" element={<Placeholder title="Staff schedule" />} />
                     </Route>
 
-                    <Route element={<RequireRole roles={[ROLES.MANAGER]} />}>
+                    <Route element={<RequireRole roles={ACCESS.manage} />}>
                         <Route path="/manage" element={<Placeholder title="Manage staff" />} />
                     </Route>
                 </Route>

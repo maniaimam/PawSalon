@@ -1,13 +1,14 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
-import { ROLES } from '../auth/roles';
+import { ACCESS } from '../auth/roles';
 import { MOCK_AUTH } from '../auth/mockAuth';
 
 const NAV = [
-  { to: '/dashboard', label: 'Dashboard', roles: [ROLES.GUEST, ROLES.STAFF, ROLES.MANAGER] },
-  { to: '/book', label: 'Book', roles: [ROLES.GUEST] },
-  { to: '/schedule', label: 'Schedule', roles: [ROLES.STAFF, ROLES.MANAGER] },
-  { to: '/manage', label: 'Manage', roles: [ROLES.MANAGER] },
+  { to: '/dashboard', label: 'Dashboard', roles: ACCESS.dashboard },
+  { to: '/book', label: 'Book', roles: ACCESS.book },
+  { to: '/front-desk', label: 'Front desk', roles: ACCESS.frontDesk },
+  { to: '/schedule', label: 'Schedule', roles: ACCESS.schedule },
+  { to: '/manage', label: 'Manage', roles: ACCESS.manage },
 ];
 
 export default function AppLayout() {
