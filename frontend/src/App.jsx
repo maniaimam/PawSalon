@@ -10,12 +10,9 @@ import Forbidden from './pages/Forbidden';
 import Appointments from './pages/appointments/Appointments';
 import Dogs from './pages/dogs/Dogs';
 
-import FrontDeskToday from './pages/front-desk/FrontDeskToday';
 import Customers from './pages/front-desk/Customers';
 
-import Schedule from './pages/schedule/Schedule';
 
-import ManageHome from './pages/manage/ManageHome';
 import Staff from './pages/manage/Staff';
 import Services from './pages/manage/Services';
 
@@ -33,18 +30,12 @@ export default function App(){
 
                     {/* Front desk: /front-desk and pages under it */}
                     <Route path="/front-desk" element={<RequireRole roles={ACCESS.frontDesk} />}>
-                        <Route index element={<FrontDeskToday />} />
                         <Route path="customers" element={<Customers />} />
                     </Route>
 
-                    {/* Schedule */}
-                    <Route element={<RequireRole roles={ACCESS.schedule} />}>
-                        <Route path="/schedule" element={<Schedule />} />
-                    </Route>
 
                     {/* Manage: /manage and pages under it */}
                     <Route path="/manage" element={<RequireRole roles={ACCESS.manage} />}>
-                        <Route index element={<ManageHome />} />
                         <Route path="staff" element={<Staff />} />
                         <Route path="services" element={<Services />} />
                     </Route>

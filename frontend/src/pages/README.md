@@ -19,7 +19,7 @@ One folder per flow. A flow is a group of pages that the same roles can open.
    ```
    Routes inside it get the shared header and the role check for free.
 3. **Add a nav link** (optional) in the `NAV` list in `src/layout/AppLayout.jsx`,
-   or link to it from the flow's index page (see `manage/ManageHome.jsx`).
+   or link to it from the sidebar in `layout/AppLayout.jsx`.
 
 ## Adding a flow
 
