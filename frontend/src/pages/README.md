@@ -5,7 +5,6 @@ One folder per flow. A flow is a group of pages that the same roles can open.
 | Folder        | URL prefix                       | Who (see `ACCESS` in `src/auth/roles.js`) |
 |---------------|----------------------------------|-------------------------------------------|
 | `dashboard/`  | `/dashboard`                     | everyone signed in                        |
-| `guest/`      | `/book`, `/pets`, `/appointments`| guest (customers)                         |
 | `front-desk/` | `/front-desk/...`                | receptionist, manager                     |
 | `schedule/`   | `/schedule`                      | receptionist, staff, manager              |
 | `manage/`     | `/manage/...`                    | manager                                   |
