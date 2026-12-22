@@ -7,7 +7,8 @@ import { ACCESS } from './auth/roles';
 
 import Dashboard from './pages/dashboard/Dashboard';
 import Forbidden from './pages/Forbidden';
-
+import Appointments from './pages/appointments/Appointments';
+import Dogs from './pages/dogs/Dogs';
 
 import FrontDeskToday from './pages/front-desk/FrontDeskToday';
 import Customers from './pages/front-desk/Customers';
@@ -46,6 +47,11 @@ export default function App(){
                         <Route index element={<ManageHome />} />
                         <Route path="staff" element={<Staff />} />
                         <Route path="services" element={<Services />} />
+                    </Route>
+
+                    <Route element={<RequireRole roles={ACCESS.schedule} />}>
+                        <Route path="/appointments" element={<Appointments />} />
+                        <Route path="/dogs" element={<Dogs />} />
                     </Route>
                 </Route>
             </Route>
