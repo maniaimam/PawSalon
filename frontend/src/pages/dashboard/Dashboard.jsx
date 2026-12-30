@@ -110,17 +110,21 @@ export default function Dashboard() {
           >
             Next
           </button>
-          <select
-            value={selectedGroomer}
-            onChange={(event) => setSelectedGroomer(event.target.value)}
-            className="border border-[#C3D0CC] bg-white rounded-lg px-3 py-2 text-sm font-semibold"
-          >
-            {groomerNames.map((groomerName) => (
-              <option key={groomerName} value={groomerName}>
-                {groomerName}
-              </option>
-            ))}
-          </select>
+          {groomerNames.map((groomerName) => (
+            <button
+              key={groomerName}
+              type="button"
+              onClick={() => setSelectedGroomer(groomerName)}
+              className={
+                selectedGroomer === groomerName
+                  ? 'border border-[#1E5F59] bg-[#2B7A73] text-white rounded-lg px-3 py-2 text-sm font-semibold'
+                  : 'border border-[#C3D0CC] bg-white rounded-lg px-3 py-2 text-sm font-semibold'
+              }
+            >
+              {groomerName}
+            </button>
+          ))}
+
         </div>
       </div>
 
